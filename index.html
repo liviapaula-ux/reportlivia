@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Temas da livIA-de-ferias — iFood</title>
+  <style>
+    :root {
+      --ifood-red: #EA1D2C;
+      --ifood-red-dark: #B81220;
+      --ifood-green: #3CB961;
+      --ifood-gray: #F5F5F5;
+      --ifood-border: #EAEAEA;
+      --ink: #1A1A1A;
+      --muted: #666666;
+      --white: #FFFFFF;
+      --shadow: 0 12px 32px rgba(26, 26, 26, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--ifood-gray);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      width: min(1440px, calc(100% - 40px));
+      margin: 28px auto;
+      background: var(--white);
+      border: 1px solid var(--ifood-border);
+      border-top: 8px solid var(--ifood-red);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 42px 18px;
+      border-bottom: 1px solid var(--ifood-border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+    .eyebrow {
+      color: var(--ifood-red);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    header { padding: 56px 42px 42px; }
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      color: var(--ifood-red);
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+    .intro-rule { width: 84px; height: 6px; margin-top: 24px; background: var(--ifood-green); border-radius: 99px; }
+    main { padding: 0 42px 48px; }
+    .section { margin-top: 12px; }
+    .section + .section { margin-top: 46px; }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .section-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ifood-green); }
+    .alert-section {
+      padding: 24px;
+      background: linear-gradient(135deg, #fff5f5 0%, #fff 78%);
+      border: 1px solid #ffd9dc;
+      border-radius: 16px;
+    }
+    .alert-section .section-head { margin-bottom: 20px; }
+    .alert-section h2 { color: var(--ifood-red-dark); }
+    .alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--ifood-red);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .alert-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
+    .theme-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .theme-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-height: 72px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--ifood-border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 720;
+      line-height: 1.3;
+      letter-spacing: -.012em;
+    }
+    .theme-card:hover { border-color: #b9dfc5; box-shadow: 0 5px 16px rgba(60,185,97,.10); }
+    .theme-mark {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 auto;
+      margin-top: .28em;
+      border-radius: 50%;
+      background: var(--ifood-green);
+    }
+    .alert-card {
+      min-height: 78px;
+      border-color: #ffc4c9;
+      border-left: 5px solid var(--ifood-red);
+      background: var(--white);
+      font-size: 1.04rem;
+    }
+    .alert-card .theme-mark { background: var(--ifood-red); }
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 42px 26px;
+      color: var(--muted);
+      border-top: 1px solid var(--ifood-border);
+      font-size: .92rem;
+      line-height: 1.45;
+    }
+    footer strong { color: var(--ink); }
+    @media (max-width: 760px) {
+      .page { width: calc(100% - 20px); margin: 10px auto; border-radius: 12px; }
+      .topbar, header, main, footer { padding-left: 22px; padding-right: 22px; }
+      header { padding-top: 38px; padding-bottom: 30px; }
+      .theme-list { grid-template-columns: 1fr; }
+      .alert-section { padding: 18px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; margin: 0; border: 0; box-shadow: none; }
+      .theme-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand" aria-label="iFood">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="iFood">
+          <rect width="48" height="48" rx="14" fill="#EA1D2C"/>
+          <path d="M16 17h16v4H20v5h10v4H20v7h-4V17Z" fill="#fff"/>
+          <circle cx="34" cy="35" r="2.2" fill="#3CB961"/>
+        </svg>
+        <span class="brand-name">iFood</span>
+      </div>
+      <span class="eyebrow">Mapa executivo</span>
+    </div>
+
+    <header>
+      <h1>Temas da<br>livIA-de-ferias</h1>
+      <div class="intro-rule" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="section alert-section" aria-labelledby="alert-title">
+        <div class="section-head">
+          <h2 id="alert-title">Temas em destaque</h2>
+          <span class="alert-badge">Alerta máximo</span>
+        </div>
+        <ul class="theme-list">
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Dashboard de Pagamentos</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Plano de reimplantação da operação</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Mapeamento integração folha - mapeamento prontidão</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Dados de benefícios - atualização posicionamento</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>PDI - Dependentes Unico Skill</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Atendimento N2 e proposta bot saúde</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Mapeamento contábil e novas verbas ADP</span></li>
+                <li class="theme-card alert-card"><span class="theme-mark" aria-hidden="true"></span><span>Saúde — faturamento, rateio e casos</span></li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="other-title">
+        <div class="section-head">
+          <h2 id="other-title">Demais temas reportáveis</h2>
+          <span class="section-kicker">Na ordem do report</span>
+        </div>
+        <ul class="theme-list">
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>App de admissão - base de dados</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>App e skill mobilidade</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Skill custos de saúde - base de dados</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Dash de novos parceiros</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Folha de Pagamento — conferência e ajustes julho/2026</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Skill conteudos_beneficios</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Skill dados_eleicao_beneficios</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Fechamento Preliminar Eleição 19/06</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Dash Análise comparativa eleição 12/06 × 19/06 (Fechamento Preliminar)</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Pesquisa de benefícios 2026</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Estudo — Licenças Paternidade</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Painel de dashs, apps e soluções de Benefícios</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Skill Custo-real-beneficios</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Dash Eleição Geral 2026</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Estudo Análise idiomas - base de recibos</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Admissões — janela 20/07</span></li>
+                <li class="theme-card"><span class="theme-mark" aria-hidden="true"></span><span>Análise de upgrade/downgrade de planos de saúde</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#3CB961"/><path d="M16 17h16v4H20v5h10v4H20v7h-4V17Z" fill="#fff"/><circle cx="34" cy="35" r="2.2" fill="#EA1D2C"/></svg>
+      <span><strong>Ficou com alguma dúvida?</strong> Converse com a skill <strong>livIA-de-ferias</strong> e consulte os materiais de report.</span>
+    </footer>
+  </div>
+</body>
+</html>
